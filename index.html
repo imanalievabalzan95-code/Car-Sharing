@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alga Drive — каршеринг</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top">Alga Drive<b>.</b></a>
+<a class="l" href="#cars">Автомобили</a><a class="l" href="#how">Как это работает</a><a class="l" href="#tariffs">Тарифы</a><a class="l" href="#trips">Мои поездки</a><a class="l" href="#faq">Вопросы</a>
+<button class="btn g" id="theme" aria-label="Сменить тему">◐</button>
+<button class="btn" id="auth">Войти</button>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Машина рядом. Ключ — в телефоне.</h1>
+<p>Найдите свободный автомобиль на карте, забронируйте за минуту и платите только за время в пути. Бензин, парковка и страховка уже включены.</p>
+<a class="btn" href="#cars" style="text-decoration:none;display:inline-block">Выбрать автомобиль</a>
+<div class="stats"><span><b id="st-n">0</b>машин рядом</span><span><b>24/7</b>без ключей</span><span><b>от 25 ₸</b>за минуту</span></div>
+</div>
+<div class="map" id="map" aria-label="Карта свободных автомобилей">
+<svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+<rect x="250" y="20" width="110" height="80" rx="14" fill="var(--park)"/>
+<path d="M0 230 C90 200 150 270 260 240 S380 200 400 215 L400 300 L0 300Z" fill="var(--water)"/>
+<g stroke="var(--road)" stroke-width="10" fill="none" stroke-linecap="round"><path d="M0 120H400"/><path d="M130 0V300"/><path d="M0 40L400 180"/><path d="M300 0V220"/></g>
+<g stroke="var(--road)" stroke-width="5" fill="none"><path d="M0 190H260"/><path d="M60 0V300"/><path d="M210 0V250"/><path d="M0 70H300"/></g>
+</svg>
+<div class="sel" id="sel" hidden></div>
+</div>
+</div>
+
+<section id="cars"><div class="wrap">
+<h2>Свободные автомобили</h2>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>Как это работает</h2>
+<div class="steps">
+<div><h3>Найдите машину</h3><p>Выберите автомобиль на карте или в каталоге, смотрите заряд и цену.</p></div>
+<div><h3>Забронируйте</h3><p>Выберите тариф, время и опции. Бронь бесплатна 15 минут.</p></div>
+<div><h3>Откройте телефоном</h3><p>Подойдите к машине и откройте её в приложении. Документы не нужны.</p></div>
+<div><h3>Завершите поездку</h3><p>Оставьте машину на разрешённой парковке и закройте аренду.</p></div>
+</div>
+</div></section>
+
+<section id="tariffs"><div class="wrap">
+<h2>Тарифы</h2>
+<div class="sc"><table>
+<tr><th>Тариф</th><th>Для чего</th><th>Расчёт</th><th>Пробег</th></tr>
+<tr><td><b>Минуты</b></td><td>Короткие поездки по городу</td><td>цена за минуту</td><td>без ограничений</td></tr>
+<tr><td><b>Часы</b></td><td>Дела на несколько часов</td><td>скидка 25% к минутам</td><td>150 км в час</td></tr>
+<tr><td><b>Сутки</b></td><td>Поездка за город</td><td>фиксированная цена</td><td>300 км в сутки</td></tr>
+</table></div>
+<p style="color:var(--mut)">Промокоды: <b>STUDENT</b> даёт −25% студентам, <b>REIS20</b> даёт −20% на первую поездку.</p>
+</div></section>
+
+<section id="trips"><div class="wrap">
+<h2>Мои поездки</h2>
+<div id="tripList"></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<h2>Частые вопросы</h2>
+<details><summary>Что нужно для регистрации?</summary><p>Паспорт, водительское удостоверение со стажем от 2 лет и банковская карта.</p></details>
+<details><summary>Что входит в стоимость?</summary><p>Топливо или зарядка, обязательная страховка, парковка в пределах города и мойка.</p></details>
+<details><summary>Что делать при ДТП?</summary><p>Вызовите службу поддержки из приложения, не перемещайте машину и сфотографируйте место происшествия.</p></details>
+<details><summary>Можно ли отменить бронь?</summary><p>Да. В течение 15 минут отмена бесплатна, потом удерживается стоимость одной минуты за каждую минуту ожидания.</p></details>
+<details><summary>Можно ли ездить с детьми?</summary><p>Да, добавьте детское кресло при бронировании за 300 ₸.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">Alga Drive — учебный проект. Все данные демонстрационные, оплата не выполняется.</div></footer>
+
+<dialog id="dLogin"><h3>Вход в «Alga Drive»</h3>
+<label for="nm">Имя</label><input type="text" id="nm" autocomplete="name">
+<label for="ph">Телефон</label><input type="tel" id="ph" placeholder="+7 ___ ___-__-__" autocomplete="tel">
+<p class="msg" id="lerr" style="color:var(--acc)"></p>
+<div class="acts"><button class="btn g" data-close>Отмена</button><button class="btn" id="doLogin">Войти</button></div></dialog>
+
+<dialog id="dBook"><h3 id="bt"></h3>
+<label for="tf">Тариф</label>
+<select class="f" id="tf"><option value="m">Минуты</option><option value="h">Часы</option><option value="d">Сутки</option></select>
+<label for="du" id="dul"></label><input type="range" id="du">
+<label class="ck"><input type="checkbox" id="ins"> Расширенная страховка без франшизы (+500 ₸)</label>
+<label class="ck"><input type="checkbox" id="kid"> Детское кресло (+300 ₸)</label>
+<label for="pr">Промокод</label><input type="text" id="pr" placeholder="STUDENT">
+<p class="msg" id="pmsg"></p>
+<div class="tot"><span>Итого</span><b id="sum"></b></div>
+<div class="acts"><button class="btn g" data-close>Закрыть</button><button class="btn" id="doBook">Забронировать</button></div></dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
